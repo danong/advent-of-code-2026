@@ -1,0 +1,14 @@
+[keys.normal."+"]
+r = [
+    ":write-all",
+    ':sh cargo run -q --bin "$(basename "%{buffer_name}" .rs)" 2>&1 || true'
+]
+R = [
+    ":write-all",
+    ':sh cargo run -q --release --bin "$(basename "%{buffer_name}" .rs)" 2>&1 || true'
+]
+y = [
+    ":write-all",
+    ':sh cargo run -q --release --bin "$(basename "%{buffer_name}" .rs)" | clip.exe'
+]
+i = ':vsplit %sh{echo inputs/$(basename "%{buffer_name}" .rs).txt}'
